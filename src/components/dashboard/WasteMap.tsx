@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import L, { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { BinLocation } from "@/data/mockData";
+import { Signal, BatteryCharging } from "lucide-react";
 
 interface WasteMapProps {
   bins: BinLocation[];
@@ -22,6 +23,21 @@ export const WasteMap = ({ bins }: WasteMapProps) => {
     if (fillLevel >= 85) return "Critical";
     if (fillLevel >= 60) return "Warning";
     return "Normal";
+  };
+
+  // Add color helpers
+  const getSignalColor = (strength: string) => {
+    if (strength === "good") return "#22c55e"; // green
+    if (strength === "fair") return "#f59e0b"; // amber
+    return "#ef4444"; // red
+  };
+  const getSignalIcon = (strength: string) => {
+    return `<svg width="16" height="16" style="vertical-align:middle;" fill="${getSignalColor(strength)}"><rect width="6" height="10" y="4" x="1" rx="2"/><rect width="6" height="16" x="9" rx="2"/></svg>`;
+  };
+  const getBatteryColor = (level: number) => {
+    if (level >= 80) return "#22c55e"; // green
+    if (level >= 50) return "#f59e0b"; // amber
+    return "#ef4444"; // red
   };
 
   useEffect(() => {
@@ -57,15 +73,14 @@ export const WasteMap = ({ bins }: WasteMapProps) => {
       }).addTo(layerGroup);
 
       const popupHtml = `
-        <div style="min-width: 200px;">
+        <div style="min-width: 220px;">
           <h3 style="margin:0 0 6px 0; font-weight:700; color: hsl(var(--foreground));">${bin.bin_id}</h3>
           <div style="font-size: 12px; line-height: 1.4; color: hsl(var(--foreground));">
             <div><span style="font-weight:600;">Ward:</span> ${bin.ward}</div>
-            <div><span style="font-weight:600;">Fill Level:</span> ${bin.fill_level}%</div>
-            <div><span style="font-weight:600;">Status:</span> ${getBinStatus(bin.fill_level)}</div>
+            <div><span style="font-weight:600;">Fill Level:</span> <span style="color:${getBinColor(bin.fill_level)};font-weight:600;">${bin.fill_level}%</span> (${getBinStatus(bin.fill_level)})</div>
             <div><span style="font-weight:600;">Capacity:</span> ${bin.capacity}</div>
-            <div><span style="font-weight:600;">Battery:</span> ${bin.battery_level}%</div>
-            <div><span style="font-weight:600;">Signal:</span> ${bin.signal_strength}</div>
+            <div><span style="font-weight:600;">Battery:</span> <span style="color:${getBatteryColor(bin.battery_level)};">${bin.battery_level}%</span></div>
+            <div><span style="font-weight:600;">Signal:</span> <span style="vertical-align:middle;">${getSignalIcon(bin.signal_strength)}</span> ${bin.signal_strength.charAt(0).toUpperCase() + bin.signal_strength.slice(1)}</div>
           </div>
         </div>
       `;

@@ -9,6 +9,11 @@ interface MetricCardProps {
 }
 
 export const MetricCard = ({ title, value, icon: Icon, trend, trendUp }: MetricCardProps) => {
+  const getTrendColor = () => {
+    if (trendUp === true) return 'text-[#22c55e]';
+    if (trendUp === false) return 'text-[#ef4444]';
+    return 'text-[#f59e0b]';
+  };
   return (
     <div className="metric-card">
       <div className="flex items-start justify-between">
@@ -16,7 +21,7 @@ export const MetricCard = ({ title, value, icon: Icon, trend, trendUp }: MetricC
           <p className="text-sm font-medium text-muted-foreground">{title}</p>
           <h3 className="text-2xl font-bold mt-2">{value}</h3>
           {trend && (
-            <p className={`text-sm mt-1 ${trendUp ? 'text-primary' : 'text-destructive'}`}>
+            <p className={`text-sm mt-1 ${getTrendColor()}`}>
               {trend}
             </p>
           )}
