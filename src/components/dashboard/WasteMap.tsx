@@ -62,32 +62,35 @@ export const WasteMap = ({ bins }: WasteMapProps) => {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        {bins.map((bin) => (
-          <Circle
-            key={bin.bin_id}
-            center={[bin.location.lat, bin.location.lng]}
-            radius={50}
-            pathOptions={{
-              color: getBinColor(bin.fill_level),
-              fillColor: getBinColor(bin.fill_level),
-              fillOpacity: 0.5,
-            }}
-          >
-            <Popup>
-              <div className="p-2 min-w-[200px]">
-                <h3 className="font-bold text-foreground mb-2">{bin.bin_id}</h3>
-                <div className="space-y-1 text-sm">
-                  <p className="text-foreground"><span className="font-medium">Ward:</span> {bin.ward}</p>
-                  <p className="text-foreground"><span className="font-medium">Fill Level:</span> {bin.fill_level}%</p>
-                  <p className="text-foreground"><span className="font-medium">Status:</span> {getBinStatus(bin.fill_level)}</p>
-                  <p className="text-foreground"><span className="font-medium">Capacity:</span> {bin.capacity}</p>
-                  <p className="text-foreground"><span className="font-medium">Battery:</span> {bin.battery_level}%</p>
-                  <p className="text-foreground"><span className="font-medium">Signal:</span> {bin.signal_strength}</p>
+        {bins.map((bin) => {
+          const color = getBinColor(bin.fill_level);
+          return (
+            <Circle
+              key={bin.bin_id}
+              center={[bin.location.lat, bin.location.lng]}
+              radius={50}
+              pathOptions={{
+                color: color,
+                fillColor: color,
+                fillOpacity: 0.5,
+              }}
+            >
+              <Popup>
+                <div className="p-2 min-w-[200px]">
+                  <h3 className="font-bold text-foreground mb-2">{bin.bin_id}</h3>
+                  <div className="space-y-1 text-sm">
+                    <p className="text-foreground"><span className="font-medium">Ward:</span> {bin.ward}</p>
+                    <p className="text-foreground"><span className="font-medium">Fill Level:</span> {bin.fill_level}%</p>
+                    <p className="text-foreground"><span className="font-medium">Status:</span> {getBinStatus(bin.fill_level)}</p>
+                    <p className="text-foreground"><span className="font-medium">Capacity:</span> {bin.capacity}</p>
+                    <p className="text-foreground"><span className="font-medium">Battery:</span> {bin.battery_level}%</p>
+                    <p className="text-foreground"><span className="font-medium">Signal:</span> {bin.signal_strength}</p>
+                  </div>
                 </div>
-              </div>
-            </Popup>
-          </Circle>
-        ))}
+              </Popup>
+            </Circle>
+          );
+        })}
       </MapContainer>
     </div>
   );
