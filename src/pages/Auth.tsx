@@ -6,7 +6,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import logo from "@/assets/logo.png";
 import { Loader2 } from "lucide-react";
 
 const Auth = () => {
@@ -107,16 +106,8 @@ const Auth = () => {
         <div className="bg-card/80 backdrop-blur-xl rounded-2xl shadow-2xl border border-border/50 p-8 animate-fade-in">
           {/* Logo */}
           <div className="flex flex-col items-center mb-8">
-            <div className="relative">
-              <div className="absolute inset-0 bg-primary/20 blur-2xl rounded-full animate-pulse" />
-              <img 
-                src={logo} 
-                alt="EcoTrack" 
-                className="w-20 h-20 relative animate-scale-in"
-              />
-            </div>
             <h1 className="text-3xl font-bold mt-4 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              EcoTrack
+              VIHIGA COUNTY
             </h1>
             <p className="text-muted-foreground mt-2 text-center">
               Smart Waste Management System

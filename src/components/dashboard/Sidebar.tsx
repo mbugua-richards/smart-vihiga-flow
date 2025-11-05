@@ -1,5 +1,7 @@
-import { LayoutDashboard, Map, Route, Recycle, BarChart3, Settings } from "lucide-react";
+import { LayoutDashboard, Map, Route, Recycle, BarChart3, Settings, LogOut } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 interface SidebarProps {
   activeView: string;
@@ -43,12 +45,33 @@ export const Sidebar = ({ activeView, onViewChange }: SidebarProps) => {
         </ul>
       </nav>
 
-      <div className="p-4 border-t border-sidebar-border">
+      <div className="p-4 border-t border-sidebar-border space-y-2">
         <button className="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-sidebar-accent/50 text-sidebar-foreground/90 hover:text-sidebar-foreground transition-colors">
           <Settings className="h-5 w-5" />
           <span>Settings</span>
         </button>
+        <LogoutButton />
       </div>
     </div>
   );
 };
+
+function LogoutButton() {
+  const [loading, setLoading] = useState(false);
+  const handleLogout = async () => {
+    setLoading(true);
+    await supabase.auth.signOut();
+    setLoading(false);
+  };
+  return (
+    <button
+      className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-colors text-destructive border border-destructive/30 hover:bg-destructive/10 disabled:opacity-60 disabled:pointer-events-none mt-2"
+      onClick={handleLogout}
+      disabled={loading}
+      type="button"
+    >
+      <LogOut className="h-5 w-5" />
+      <span>Logout</span>
+    </button>
+  );
+}
