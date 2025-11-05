@@ -172,3 +172,16 @@ All colors MUST be HSL.
     animation: scale-in 0.5s ease-out;
   }
 }
+
+/* Fix for Leaflet map: never show above modals/dialogs */
+.leaflet-container,
+.leaflet-pane,
+.leaflet-map-pane,
+.leaflet-tile,
+.leaflet-marker-pane,
+.leaflet-shadow-pane,
+.leaflet-overlay-pane,
+.leaflet-popup-pane,
+.leaflet-tooltip-pane {
+  z-index: 0 !important;
+}
