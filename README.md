@@ -1,59 +1,50 @@
-# Welcome to your SMART WASTE MANAGEMENT FOR VIHIGA COUNTY
+# Smart Waste Management — Vihiga County
 
-## Project info
+An operations dashboard concept for county waste collection: live bin fill levels on a map, collection routes, alerts, recycling pickups and cost tracking in Kenyan shillings, all on one screen.
 
-**URL**: https://lovable.dev/projects/10b08c7a-f26a-473f-ba52-f26aa82acced
+> Status: front-end prototype. Sign-in runs on Supabase Auth. Bin, route, alert and performance data currently comes from a typed mock dataset (`src/data/mockData.ts`) that mirrors the shape the sensor and fleet feeds would deliver.
 
-## How can I edit this code?
+## What's on the dashboard
 
-There are several ways of editing your application.
+- **Live bin status map** (Leaflet) — each bin plotted with its ward, type, capacity, fill level, battery level and signal strength in a popup, coloured by fill level (Critical at 85%+, Warning at 60%+).
+- **Route panel** — collection routes with assigned driver, bins to collect, estimated duration, distance and priority.
+- **Alerts** — prioritised, time-stamped alerts such as bins nearing capacity.
+- **Recycling hub** — recycling pickups by material, estimated kilograms, recycler contact and collection deadline.
+- **KPI cards and charts** (Recharts) — bins served, total waste collected (kg), fuel efficiency, collection efficiency and cost savings (KES) over time.
+- **Auth** — email sign-up and sign-in with Supabase; signed-out visitors are redirected to `/auth`.
 
+## Engineering decisions
 
-**Use your preferred IDE**
+- **Data model first.** The mock data is fully typed (`BinLocation`, `Route`, `Alert`, `RecyclingOpportunity`, `PerformanceMetrics`), so swapping it for Supabase tables or an IoT feed only changes the data layer, not the components.
+- **Composable dashboard.** Each panel (`WasteMap`, `RoutePanel`, `AlertCard`, `RecyclingHub`, `MetricCard`) is a self-contained component under `src/components/dashboard/`.
+- **County context.** Wards, KES costs and recycler contacts are modelled for how a Kenyan county actually runs collection.
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Tech stack
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+| Layer | Tools |
+|---|---|
+| Front end | React 18, TypeScript, Vite |
+| UI | Tailwind CSS, shadcn/ui (Radix), lucide-react |
+| Maps and charts | Leaflet / react-leaflet, Recharts |
+| Data and auth | Supabase JS, TanStack Query |
+| Forms | react-hook-form, zod |
 
-Follow these steps:
+## Running it locally
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```bash
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Sign-in reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` from `.env`. To point it at your own Supabase project, replace those two values. The publishable key is a client-side key and is safe to ship in the browser bundle.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Roadmap
 
-**Use GitHub Codespaces**
+- Move bins, routes and alerts into Supabase tables with row-level security
+- Ingest real fill-level readings from bin sensors
+- Route optimisation from live fill levels
+- The "Performance Analytics" detail view (currently a placeholder)
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Built by [Richard Mbugua](https://richardmbugua.work).
